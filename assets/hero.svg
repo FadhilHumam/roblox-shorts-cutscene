@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Roblox Shorts Cutscene">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0f1a"/>
+      <stop offset="0.55" stop-color="#1a1238"/>
+      <stop offset="1" stop-color="#2b0f2e"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="0.5" stop-color="#ff6b9a"/>
+      <stop offset="1" stop-color="#7c8cff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="phone"><rect x="880" y="40" width="190" height="338" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .t{font:800 58px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;letter-spacing:-1px}
+    .s{font:500 21px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#c9c6ff}
+    .chip{font:700 14px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#fff}
+    .fade{opacity:0;animation:in .9s ease-out forwards}
+    .d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:1s}.d4{animation-delay:1.3s}.d5{animation-delay:1.6s}
+    @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .star{animation:tw 3s ease-in-out infinite}
+    @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+    .sweep{animation:sw 4s linear infinite}
+    @keyframes sw{from{transform:translateX(-500px)}to{transform:translateX(1300px)}}
+    .rec{animation:blink 1.1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .shots{animation:cut 6s steps(1) infinite}
+    @keyframes cut{0%{transform:translateX(0)}25%{transform:translateX(-190px)}50%{transform:translateX(-380px)}75%{transform:translateX(-570px)}}
+    .head{animation:bob 1.6s ease-in-out infinite;transform-origin:center}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .play{animation:ph 6s linear infinite}
+    @keyframes ph{from{transform:translateX(0)}to{transform:translateX(170px)}}
+  </style>
+
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <g fill="#fff">
+    <circle class="star" cx="90" cy="60" r="2"/><circle class="star" cx="300" cy="30" r="1.5" style="animation-delay:1s"/>
+    <circle class="star" cx="560" cy="80" r="2" style="animation-delay:.5s"/><circle class="star" cx="760" cy="40" r="1.5" style="animation-delay:2s"/>
+    <circle class="star" cx="1140" cy="90" r="2" style="animation-delay:1.4s"/><circle class="star" cx="40" cy="340" r="1.5" style="animation-delay:.8s"/>
+  </g>
+  <rect class="sweep" x="0" y="0" width="420" height="420" fill="url(#beam)" transform="skewX(-20)"/>
+
+  <g class="fade d1"><text x="60" y="150" class="t" fill="url(#title)">Roblox Shorts</text></g>
+  <g class="fade d2"><text x="60" y="215" class="t" fill="#fff">Cutscene Kit</text></g>
+  <g class="fade d3"><text x="62" y="260" class="s">Story JSON → Studio cast, cameras, faces &amp; props → 9:16 Shorts</text></g>
+
+  <g class="fade d4" transform="translate(62,295)">
+    <rect width="132" height="34" rx="17" fill="#ff6b9a"/><text x="66" y="22" text-anchor="middle" class="chip">Studio Plugin</text>
+    <rect x="144" width="118" height="34" rx="17" fill="#7c5cff"/><text x="203" y="22" text-anchor="middle" class="chip">AI Skills</text>
+    <rect x="274" width="136" height="34" rx="17" fill="#1fb6a6"/><text x="342" y="22" text-anchor="middle" class="chip">Edit-mode only</text>
+    <rect x="422" width="96" height="34" rx="17" fill="#f4a52b"/><text x="470" y="22" text-anchor="middle" class="chip">60 fps</text>
+  </g>
+
+  <!-- phone with cutting shots -->
+  <g class="fade d5">
+    <rect x="872" y="32" width="206" height="354" rx="28" fill="#05060c" stroke="#3a3560" stroke-width="2"/>
+    <g clip-path="url(#phone)">
+      <g class="shots">
+        <!-- shot 1: sword in stone -->
+        <rect x="880" y="40" width="190" height="338" fill="#7ec8ff"/><rect x="880" y="280" width="190" height="98" fill="#5aa84a"/>
+        <path d="M940 280 l35 -40 l35 40z" fill="#8a8f99"/><rect x="972" y="190" width="6" height="56" fill="#f3e3a0"/><rect x="960" y="190" width="30" height="6" fill="#d9a441"/>
+        <!-- shot 2: two faces -->
+        <rect x="1070" y="40" width="190" height="338" fill="#ffcf8a"/><rect x="1070" y="300" width="190" height="78" fill="#a0603a"/>
+        <g class="head"><rect x="1095" y="170" width="56" height="56" rx="8" fill="#ffe0c2"/><rect x="1095" y="160" width="56" height="18" rx="6" fill="#ffd400"/><circle cx="1112" cy="196" r="4" fill="#2aa6c8"/><circle cx="1134" cy="196" r="4" fill="#2aa6c8"/><path d="M1113 210 q10 8 20 0" stroke="#a33" stroke-width="3" fill="none"/></g>
+        <g class="head" style="animation-delay:.4s"><rect x="1180" y="176" width="56" height="56" rx="8" fill="#f2f2f2"/><rect x="1180" y="166" width="56" height="16" rx="6" fill="#d98c3c"/><circle cx="1198" cy="202" r="3" fill="#222"/><circle cx="1218" cy="202" r="3" fill="#222"/><path d="M1200 218 h16" stroke="#222" stroke-width="3"/></g>
+        <!-- shot 3: rope bridge -->
+        <rect x="1260" y="40" width="190" height="338" fill="#9bd8ff"/><rect x="1260" y="250" width="190" height="128" fill="#3fa0d8"/>
+        <path d="M1260 230 q95 40 190 0" stroke="#7a4a2a" stroke-width="8" fill="none"/><path d="M1260 205 q95 40 190 0" stroke="#e0c48a" stroke-width="3" fill="none"/>
+        <!-- shot 4: night inn -->
+        <rect x="1450" y="40" width="190" height="338" fill="#2a1a3a"/><rect x="1450" y="290" width="190" height="88" fill="#6a3a22"/>
+        <rect x="1490" y="250" width="110" height="10" fill="#8a5a32"/><circle cx="1545" cy="120" r="30" fill="#ffd98a" opacity=".85"/>
+        <!-- loop back to shot 1 -->
+        <rect x="1640" y="40" width="190" height="338" fill="#7ec8ff"/><rect x="1640" y="280" width="190" height="98" fill="#5aa84a"/>
+      </g>
+      <rect x="880" y="40" width="190" height="338" fill="none"/>
+    </g>
+    <circle class="rec" cx="902" cy="62" r="6" fill="#ff3b5c"/>
+    <text x="914" y="67" class="chip" style="font-size:12px">REC</text>
+    <rect x="890" y="356" width="170" height="4" rx="2" fill="#ffffff33"/>
+    <g class="play"><rect x="890" y="352" width="4" height="12" rx="2" fill="#ffd166"/></g>
+  </g>
+</svg>

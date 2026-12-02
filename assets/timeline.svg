@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Plugin timeline with shots and keyframes">
+  <style>
+    .l{font:600 13px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#b9b6e6}
+    .s{font:700 12px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#0d0f1a}
+    .k{animation:pulse 6s linear infinite}
+    @keyframes pulse{0%,100%{opacity:.55}}
+    .head{animation:scrub 6s linear infinite}
+    @keyframes scrub{from{transform:translateX(0)}to{transform:translateX(940px)}}
+    .hl{animation:hl 6s steps(1) infinite;opacity:0}
+    .a{animation-delay:0s}.b{animation-delay:-4.5s}.c{animation-delay:-3s}.d{animation-delay:-1.5s}
+    @keyframes hl{0%{opacity:1}25%{opacity:0}}
+    .key{transform-box:fill-box;transform-origin:center;transform:rotate(45deg)}
+    .tc{font:700 14px Consolas,'Courier New',monospace;fill:#ffd166}
+    .wave{animation:wv 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+    @keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  </style>
+  <rect width="1200" height="300" rx="22" fill="#0f1022"/>
+  <rect x="20" y="18" width="1160" height="40" rx="12" fill="#1a1c3a"/>
+  <circle cx="46" cy="38" r="8" fill="#ff3b5c"/><circle cx="72" cy="38" r="8" fill="#f4a52b"/><circle cx="98" cy="38" r="8" fill="#1fb6a6"/>
+  <text x="130" y="43" class="l">Shorts Cutscene — Space play · ←/→ step · Ctrl+B shot mode</text>
+  <text x="1040" y="43" class="tc">00:42:18</text>
+
+  <text x="40" y="100" class="l">CAMERA</text>
+  <g>
+    <rect x="160" y="80" width="231" height="30" rx="8" fill="#7c5cff"/><text x="172" y="100" class="s">hook · wide</text>
+    <rect x="395" y="80" width="231" height="30" rx="8" fill="#ff6b9a"/><text x="407" y="100" class="s">dirty OTS</text>
+    <rect x="630" y="80" width="231" height="30" rx="8" fill="#1fb6a6"/><text x="642" y="100" class="s">insert · prop</text>
+    <rect x="865" y="80" width="235" height="30" rx="8" fill="#f4a52b"/><text x="877" y="100" class="s">reaction close-up</text>
+    <rect class="hl a" x="160" y="80" width="231" height="30" rx="8" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect class="hl b" x="395" y="80" width="231" height="30" rx="8" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect class="hl c" x="630" y="80" width="231" height="30" rx="8" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect class="hl d" x="865" y="80" width="235" height="30" rx="8" fill="none" stroke="#fff" stroke-width="3"/>
+  </g>
+
+  <text x="40" y="150" class="l">MC</text>
+  <line x1="160" y1="145" x2="1100" y2="145" stroke="#2f3160" stroke-width="2"/>
+  <g fill="#ffd166"><rect class="key" x="200" y="139" width="12" height="12"/><rect class="key" x="380" y="139" width="12" height="12"/><rect class="key" x="520" y="139" width="12" height="12"/><rect class="key" x="760" y="139" width="12" height="12"/><rect class="key" x="980" y="139" width="12" height="12"/></g>
+  <text x="40" y="190" class="l">HEROINE</text>
+  <line x1="160" y1="185" x2="1100" y2="185" stroke="#2f3160" stroke-width="2"/>
+  <g fill="#ff9ec0"><rect class="key" x="250" y="179" width="12" height="12"/><rect class="key" x="450" y="179" width="12" height="12"/><rect class="key" x="640" y="179" width="12" height="12"/><rect class="key" x="900" y="179" width="12" height="12"/></g>
+  <text x="40" y="230" class="l">PROPS</text>
+  <line x1="160" y1="225" x2="1100" y2="225" stroke="#2f3160" stroke-width="2"/>
+  <g fill="#6fe3d4"><rect class="key" x="300" y="219" width="12" height="12"/><rect class="key" x="610" y="219" width="12" height="12"/><rect class="key" x="1040" y="219" width="12" height="12"/></g>
+
+  <text x="40" y="270" class="l">VO</text>
+  <g fill="#5b56a8">
+    <rect class="wave" x="170" y="252" width="6" height="22"/><rect class="wave" x="182" y="252" width="6" height="22" style="animation-delay:.2s"/>
+    <rect class="wave" x="194" y="252" width="6" height="22" style="animation-delay:.4s"/><rect class="wave" x="206" y="252" width="6" height="22" style="animation-delay:.1s"/>
+    <rect class="wave" x="430" y="252" width="6" height="22" style="animation-delay:.3s"/><rect class="wave" x="442" y="252" width="6" height="22" style="animation-delay:.5s"/>
+    <rect class="wave" x="454" y="252" width="6" height="22"/><rect class="wave" x="700" y="252" width="6" height="22" style="animation-delay:.2s"/>
+    <rect class="wave" x="712" y="252" width="6" height="22" style="animation-delay:.6s"/><rect class="wave" x="724" y="252" width="6" height="22" style="animation-delay:.1s"/>
+    <rect class="wave" x="930" y="252" width="6" height="22" style="animation-delay:.4s"/><rect class="wave" x="942" y="252" width="6" height="22"/>
+    <rect class="wave" x="954" y="252" width="6" height="22" style="animation-delay:.3s"/>
+  </g>
+
+  <g class="head">
+    <line x1="160" y1="70" x2="160" y2="285" stroke="#ff3b5c" stroke-width="2.5"/>
+    <path d="M152 66 h16 l-8 10z" fill="#ff3b5c"/>
+  </g>
+</svg>

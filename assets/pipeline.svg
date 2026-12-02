@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Pipeline: story, build, Studio, director pass, record">
+  <style>
+    .box{rx:18}
+    .h{font:700 19px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#fff}
+    .p{font:500 13.5px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#d7d4ff}
+    .n{font:800 13px 'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#0d0f1a}
+    .pop{opacity:0;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) forwards}
+    @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+    .flow{stroke-dasharray:6 8;animation:dash 1s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-14}}
+    .dot{animation:run 5s linear infinite}
+    @keyframes run{from{transform:translateX(0)}to{transform:translateX(960px)}}
+    .glow{animation:gl 5s linear infinite}
+    @keyframes gl{0%,100%{opacity:.25}50%{opacity:1}}
+  </style>
+  <rect width="1200" height="260" rx="22" fill="#11132a"/>
+  <line x1="130" y1="130" x2="1090" y2="130" stroke="#5b56a8" stroke-width="3" class="flow"/>
+  <g class="dot"><circle cx="130" cy="130" r="8" fill="#ffd166"/><circle cx="130" cy="130" r="16" fill="#ffd166" opacity=".25"/></g>
+
+  <g class="pop" style="animation-delay:.1s;transform-origin:130px 130px">
+    <rect class="box" x="30" y="55" width="200" height="150" fill="#2a2257" stroke="#7c5cff" stroke-width="2"/>
+    <circle cx="60" cy="82" r="14" fill="#ffd166"/><text x="60" y="87" text-anchor="middle" class="n">1</text>
+    <text x="84" y="88" class="h">Story</text>
+    <text x="48" y="124" class="p">stories/&lt;slug&gt;.py</text>
+    <text x="48" y="146" class="p">beats · cast · shots</text>
+    <text x="48" y="168" class="p">VO timing locked</text>
+  </g>
+  <g class="pop" style="animation-delay:.4s;transform-origin:370px 130px">
+    <rect class="box" x="270" y="55" width="200" height="150" fill="#2a2257" stroke="#ff6b9a" stroke-width="2"/>
+    <circle cx="300" cy="82" r="14" fill="#ff6b9a"/><text x="300" y="87" text-anchor="middle" class="n">2</text>
+    <text x="324" y="88" class="h">Build</text>
+    <text x="288" y="124" class="p">make_short.py</text>
+    <text x="288" y="146" class="p">rule checks · HOOK</text>
+    <text x="288" y="168" class="p">→ story JSON</text>
+  </g>
+  <g class="pop" style="animation-delay:.7s;transform-origin:610px 130px">
+    <rect class="box" x="510" y="55" width="200" height="150" fill="#2a2257" stroke="#1fb6a6" stroke-width="2"/>
+    <circle cx="540" cy="82" r="14" fill="#1fb6a6"/><text x="540" y="87" text-anchor="middle" class="n">3</text>
+    <text x="564" y="88" class="h">Studio</text>
+    <text x="528" y="124" class="p">import · ui_load</text>
+    <text x="528" y="146" class="p">cast clones · sets</text>
+    <text x="528" y="168" class="p">propTracks · faces</text>
+  </g>
+  <g class="pop" style="animation-delay:1s;transform-origin:850px 130px">
+    <rect class="box" x="750" y="55" width="200" height="150" fill="#2a2257" stroke="#f4a52b" stroke-width="2"/>
+    <circle cx="780" cy="82" r="14" fill="#f4a52b"/><text x="780" y="87" text-anchor="middle" class="n">4</text>
+    <text x="804" y="88" class="h">Director</text>
+    <text x="768" y="124" class="p">screen_capture</text>
+    <text x="768" y="146" class="p">every shot · 2+ rounds</text>
+    <text x="768" y="168" class="p">fix → re-import</text>
+  </g>
+  <g class="pop" style="animation-delay:1.3s;transform-origin:1070px 130px">
+    <rect class="box" x="990" y="55" width="180" height="150" fill="#3a1630" stroke="#ff3b5c" stroke-width="2"/>
+    <circle cx="1020" cy="82" r="14" fill="#ff3b5c" class="glow"/><text x="1020" y="87" text-anchor="middle" class="n">5</text>
+    <text x="1044" y="88" class="h">Record</text>
+    <text x="1008" y="124" class="p">Ctrl+B shot mode</text>
+    <text x="1008" y="146" class="p">OBS 9:16 + VO</text>
+    <text x="1008" y="168" class="p">→ Shorts</text>
+  </g>
+</svg>
