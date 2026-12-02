@@ -22,11 +22,34 @@
 | | Folder | What it does |
 |---|---|---|
 | 🎬 | [`plugin/`](plugin) | **Shorts Cutscene** — Roblox Studio plugin. Plays a story in **Edit mode** (no Play/Run), scrubs frame by frame, sets keys, records clean 9:16 with OBS. |
-| 🧠 | [`skills/roblox-shorts-director`](skills/roblox-shorts-director) | The director: hook rules, beats, shot mix, acting, camera grammar, Studio staging checklist (the "6b" director pass). |
-| 🦴 | [`skills/roblox-animation`](skills/roblox-animation) | Author R6/R15 animations headlessly in Blender from a JSON pose spec, render contact sheets, verify. |
-| 🎥 | [`skills/roblox-cinematic-animation`](skills/roblox-cinematic-animation) | Cutscene timelines, camera choreography, interruptible cinematic playback. |
-| 🎭 | [`skills/roblox-animation-direction`](skills/roblox-animation-direction) | Animation identity bible: anticipation, impact, locomotion style per character. |
-| 🌀 | [`skills/animate`](skills/animate) | General motion design: when to animate, which curve, how it interrupts and exits. |
+| 📋 | [`prompts/`](prompts) | Copy-paste prompts: [Roblox Studio path](prompts/studio-prompt.md) and [code / MP4 path](prompts/code-prompt.md) (English + Indonesian originals). |
+| 📖 | [`docs/TUTORIAL.md`](docs/TUTORIAL.md) | Step-by-step tutorial for both paths. |
+| 🧠 | [`skills/`](skills) | 25 agent skills (below). |
+
+<details open>
+<summary><strong>🧩 Skills</strong></summary>
+
+| Group | Skills |
+|---|---|
+| 🎬 Direction | [`roblox-shorts-director`](skills/roblox-shorts-director) — hook, beats, shot mix, acting, camera grammar, the "6b" director pass |
+| 🦴 Animation | [`roblox-animation`](skills/roblox-animation) · [`roblox-cinematic-animation`](skills/roblox-cinematic-animation) · [`roblox-animation-direction`](skills/roblox-animation-direction) · [`animate`](skills/animate) · [`motion-designer`](skills/motion-designer) |
+| ✨ Studio FX & assets | [`roblox-vfx`](skills/roblox-vfx) · [`roblox-sfx`](skills/roblox-sfx) · [`roblox-asset-import`](skills/roblox-asset-import) · [`roblox-3d-model`](skills/roblox-3d-model) · [`roblox-skills-setup`](skills/roblox-skills-setup) |
+| 🧱 Blender props | [`blender-director`](skills/blender-director) · [`blender-modeler`](skills/blender-modeler) · [`prop-artist`](skills/prop-artist) · [`creature-artist`](skills/creature-artist) · [`environment-artist`](skills/environment-artist) · [`hard-surface`](skills/hard-surface) · [`cartoon-style`](skills/cartoon-style) · [`lowpoly-style`](skills/lowpoly-style) · [`materials`](skills/materials) · [`uv-workflow`](skills/uv-workflow) · [`export-pipeline`](skills/export-pipeline) · [`asset-optimization`](skills/asset-optimization) · [`qa-review`](skills/qa-review) · shared [`references/`](skills/references) |
+| 🎨 Code-rendered shorts | [`cartoon-3d-short`](skills/cartoon-3d-short) |
+
+</details>
+
+## 🛣️ Pick your path
+
+<img src="assets/paths.svg" alt="Path A: Roblox Studio · Path B: from code" width="100%"/>
+
+| | Path A · Roblox Studio | Path B · From code |
+|---|---|---|
+| Picture | Real Studio map, lighting, avatars | Remotion + three.js render |
+| You get | A cutscene you record with OBS | `out/<slug>.mp4` at 60 fps |
+| Prompt | [`studio-prompt.md`](prompts/studio-prompt.md) | [`code-prompt.md`](prompts/code-prompt.md) |
+
+👉 Full walkthrough: **[docs/TUTORIAL.md](docs/TUTORIAL.md)**. Write the script first with **[Storyblox](https://github.com/FadhilHumam/storyblox)**.
 
 ## 🛠️ The pipeline
 
@@ -73,7 +96,7 @@ api:Invoke("play") ; api:Invoke("pause") ; api:Invoke("stop")
 
 ### Use the skills
 
-Copy any folder from [`skills/`](skills) into your agent's skills directory (for Claude Code: `~/.claude/skills/` or `<project>/.claude/skills/`). The agent loads a skill when the task matches its description.
+Copy any folder from [`skills/`](skills) into your agent's skills directory (for Claude Code: `~/.claude/skills/` or `<project>/.claude/skills/`). The agent loads a skill when the task matches its description. Blender skills read the shared `skills/references/` folder — copy it next to them. Run `roblox-skills-setup` once before `roblox-animation`.
 
 ## 📐 Story JSON in one breath
 
@@ -112,18 +135,15 @@ More in [`skills/roblox-shorts-director/SKILL.md`](skills/roblox-shorts-director
 ```
 .
 ├── assets/                      animated SVGs for this README
+├── docs/TUTORIAL.md             both paths, step by step
+├── prompts/                     copy-paste prompts (EN) + id/ originals
 ├── plugin/
 │   ├── src/                     Luau source (Player, Actors, Pose, Camera, Faces, Props, UI…)
 │   │   └── Clips/               Roblox animation clips ported to keyframe tables
 │   ├── tools/                   build.py, clip + pose generators
 │   ├── ShortsCutscene.rbxmx     prebuilt plugin
 │   └── README.md                full plugin manual
-└── skills/
-    ├── roblox-shorts-director/
-    ├── roblox-animation/
-    ├── roblox-cinematic-animation/
-    ├── roblox-animation-direction/
-    └── animate/
+└── skills/                      25 agent skills (direction, animation, VFX/SFX, Blender props…)
 ```
 
 ## 🙏 Credits

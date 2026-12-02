@@ -1,0 +1,238 @@
+PROJECT (cerita + audio): F:\.AI\ShortRoblox\roblox-remotion
+PLUGIN: Shorts Cutscene (F:\.3D\.3D Roblox\.plugin\ShortPlugin\, sudah terpasang di Studio)
+STUDIO: place ShortFix (terbuka, Edit mode)
+
+ingat, kalau object gaada, cari di toolbox,jika aksesoris kurang, cari di marketplace roblox, opsi terakhir buat object sendiri jika dirasa tidak ada atau tidak cocok, dan lihat dulu tempatnya apakah cocok dan logis untuk bagian dari scene
+jika scne membutuhkan foto, atau tempat foto, usahakan memakai screenshot lalu dimasukkan ke fotonya itu
+
+lalu misal ada shot kamera yang zoom in, dan ada lagi tuh zoom in, minimal dari posisi yang berbeda dan ngga kecepetan
+
+lalu pakai juga di folder face, pakai face itu sesuai kebutuhan, lihat kan bisa kamu, juga pakai mouth buat cweknya, dan additions nya sekalian, misal blushing kan ada tuh
+
+Ini Short dari NASKAH JADI (mode "Ready script", SKILL.md 0d), gaya ROMCOM, VO Indo rekaman (tanpa subtitle).
+GAMBAR dibuat di ROBLOX STUDIO dengan plugin Shorts Cutscene (map, lighting, dan karakter Roblox asli).
+Cerita, timing, kamera, dan akting dibuat lewat pipeline Remotion. JANGAN render MP4 Remotion.
+Jangan bikin ide baru dan JANGAN ubah satu kata pun dari naskah VO.
+
+=== TIMELINE ANIMASI (storyboard: urutan visual per baris, detiknya hanya perkiraan) ===
+<<<tempel tabel Waktu | Visual dan kamera | Narator>>>
+
+=== KEBUTUHAN PRODUKSI (wajib dipenuhi: karakter, lokasi, properti, acting, SFX) ===
+<<<tempel daftar kebutuhan produksi>>>
+
+=== NASKAH VO (persis yang dibacakan; satu narator) ===
+<<<tempel naskah VO>>>
+
+FILE VO: terlampir di pesan ini (mp3 yang saya drag & drop).
+Slug story: <slug>   (kalau kosong, buat slug pendek dari judul, huruf kecil + garis bawah)
+
+BACA DULU:
+- roblox-remotion/AGENTS.md dan .agents/skills/roblox-shorts-director/SKILL.md, terutama
+  0b (VO Indo), 0c (ROMCOM), 0d (Ready script), 1.1 (hook), 3 (pemeran), 5 (animasi, rb_*, wajah animasi cewek,
+  Acting), 5a (arahan), 6 (kamera), 6b (Director pass). Bagian 4 hanya untuk aturan skala & panggung:
+  di jalur ini lokasinya dari map Studio, bukan world Senja.
+- F:\.3D\.3D Roblox\.plugin\ShortPlugin\README.md (import, set, cast, API, bagian "Not done / differs").
+- Contoh story: stories/kembar_rebutan_pacar.py (romcom VO Indo).
+
+BAGIAN A — CERITA (pipeline Remotion, tanpa render)
+
+1. Salin file VO terlampir ke vo/<slug>/vo.mp3 (buat foldernya, timpa kalau sudah ada).
+   Kalau kamu tidak bisa membuka lampirannya, bilang ke saya dan BERHENTI.
+
+2. Story file stories/<slug>.py:
+   - Kalau SUDAH ada: pastikan teks setiap beat sama persis dengan NASKAH VO. Kalau beda, ikuti naskah.
+   - Kalau BELUM ada: satu kalimat/paragraf naskah = satu beat, teks persis, awal bagian "para": True,
+     teriakan "shout": True. Satu narator: SEMUA beat "speaker": "mc".
+     Isi TITLE, STYLE = "romcom", LANG = "id", VO = "recorded", CAPTIONS = False,
+     SFX, CAST, MUSIC = {"file": "music/Numbers.mp4", ...}.
+   - Tulis di komentar: peta baris timeline -> beat (baris 1 = b1-b2, dst.) dan peta tempat -> location.
+
+3. Jalankan python scripts/make_short.py stories/<slug>.py --stills sekali dulu supaya VO dicocokkan per kata.
+   Laporkan beat yang tidak cocok dengan suara dan durasi VO asli.
+
+4. TIMING (SKILL.md 0d): VO adalah jam-nya, detik di timeline hanya perkiraan.
+   - Tiap baris timeline mulai di T.B beat pertamanya dan selesai di T.E beat terakhirnya.
+   - Setiap visual di baris itu ditaruh di kata yang cocok: T.word("b4", "kata"); reaksi 0-3 frame sebelum katanya.
+   - VO lebih pendek dari timeline: pertahankan visual kunci (reveal, reaksi, payoff), gabung/buang sisanya.
+     JANGAN tambah waktu kosong. Durasi video = durasi VO (+ tahan akhir); batas 45-55 detik romcom tidak berlaku.
+   - Jeda yang diminta catatan ("tahan reaksi", "jeda hening") = jeda yang ada di rekaman: tahan shot reaksi di situ.
+   - Waktu satuan 30 per detik (+30 = 1 detik).
+
+5. TEMPAT & PEMERAN:
+   - Satu scene per tempat; setiap pindah tempat buka dengan wide/establish. Pakai nama lokasi engine
+     (street, house, school_exterior, classroom, hallway, living_room, kitchen, bedroom, shop, playground,
+     downtown, plaza, ...) sebagai nama panggung yang nanti ditandai di map Studio (Bagian B).
+     Pilih hanya tempat yang ada di map Short2.
+   - Bayangan/ingatan = insert close-up, bukan tempat baru. Kilas balik = scene sendiri dengan mood berbeda.
+   - Pemeran Studio: mc, narator, ellen, alya, mia, anby, miyabi, fufu, mia_rezero, murid_girl, murid_teman,
+     siswa_nerd, preman, rb_dad, rb_mom, rb_teacher, principal_rb, grandpa_rb, grandma_rb, polisi, penjual_kantin.
+     Plugin mengkloning nama-nama ini dari Workspace.UntukUpload.Chara; nama lain jatuh ke Narator.
+   - Versi kecil: id aktor sendiri, {"extends": "<cast>", "scale": 0.7} (remaja 0.8).
+   - Ganti topi/rambut/baju: dua id aktor untuk satu orang (mis. sahabat + sahabat_rambut), ditukar di cut
+     yang menutupi (insert / reaksi), tidak di tengah shot.
+
+6. ARAHAN ROMCOM (SKILL.md 0c, 5a):
+   - HOOK: frame pertama langsung tokohnya dalam situasi, ada yang "pop" di 1,5 detik pertama, 2+ cut di 3 detik.
+   - Bergantian dua wajah (dirty_ots / close_up / ecu), cut di setiap ganti fokus; yang mendengar bereaksi.
+     Saat karakter bicara, kamera menyorot wajah yang bicara. snap untuk reaksi, truck saat orang masuk frame.
+   - Ekspresi ganti tiap potongan: smile / laugh / shocked / panic / angry / cool / deadpan / sleeping.
+     Cewek berwajah animasi (ellen, alya, mia, anby, miyabi, fufu, mia_rezero): ganti expression tepat di kata
+     saat perasaannya berubah, look="<aktor>" saat dia melirik/menatap.
+   - Setiap kontak (tepuk punggung, tarik lengan, gandeng, meraih topi) pakai reach= supaya tangan benar-benar
+     menyentuh, plus pose= per momen; gestur dikunci tepat di katanya + keyframe settle 6-10 frame sesudahnya.
+     Gerakan: rb_* dulu (rb_ngobrol, rb_ketawa, rb_kaget, rb_marah, rb_peluk, rb_angguk, rb_geleng, rb_mikir,
+     rb_tunjuk, rb_angkat_bahu, rb_takut...), lalu prosedural. Jalan = walk/sprint yang benar-benar berpindah.
+   - Jarak antar karakter minimal 2,6 stud (romcom, bahu ke bahu), yang bersentuhan lewat reach= boleh 2,2+.
+     Saling berhadapan, selalu berakting.
+   - Shot 0,4-2,5 detik, rata-rata <= 1,4 detik. Close-up romcom boleh <= 65 %, minimal 8 % wide.
+     Punchline: push_in pelan ke wajah.
+   - Plugin TIDAK menampilkan prop tangan, overlay, set blocky b_*, dan VFX asli (hanya versi sederhana).
+     Tulis adegan supaya tidak bergantung pada itu. Benda penting yang dibutuhkan cerita (topi, buku, mangkuk...)
+     ditaruh sebagai model nyata di map Studio di Bagian B.
+   - SFX dari catatan produksi, masing-masing tepat di katanya (preset lembut saja).
+
+7. Jalankan --stills lagi. Perbaiki SEMUA "RULE CHECKS FAILED" (SHOTS, SPACING, SCENES, FRAMING, HOOK).
+   Cek sheet untuk blocking saja (siapa, di mana, sentuhan, wajah); latar akan berbeda di Studio.
+   Ini juga menulis out/editor/<slug>.json (cutscene) dan public/soundtrack.wav (VO + musik + SFX).
+
+BAGIAN B — STUDIO (plugin, lewat MCP)
+
+8. Set panggung: untuk setiap location di cerita, cari tempat yang cocok di map Short2.
+   Buat workspace.ShortsSets.<location> berupa Part bernama sesuai lokasi (Anchored, CanCollide false,
+   Transparency 1, ukuran 1x1x1) di lantai tempat aktor berdiri, diputar sehingga -Z (LookVector) menghadap
+   ke arah kamera default melihat (kamera ada di sisi +Z). Area x ±6, z -3..+5 stud di sekitarnya harus kosong,
+   dan tidak ada yang menghalangi kamera ±21 stud di belakangnya.
+   Benda penting cerita: taruh/klon model nyata di dekat panggung (jangan ubah Workspace.UntukUpload).
+
+9. Import dan load (baca file JSON dari disk di sesi ini, jangan ditempel manual):
+   local api = game.ServerStorage._ShortsCutsceneAPI
+   api:Invoke("import", "<slug>", <isi out/editor/<slug>.json>)
+   api:Invoke("ui_load", "<slug>")
+
+10. Look: atur Lighting per mood (siang / senja / malam) dengan ColorCorrection, Bloom, DepthOfField, Atmosphere.
+    Hangat untuk romcom, cerah, bayangan lembut; malam tetap terbaca dan kulit tidak abu-abu. Catat nilainya.
+
+11. Director pass di Studio, minimal 2 ronde: untuk setiap shot kamera, api:Invoke("seek", frame) di awal,
+    tengah, dan akhirnya, lalu screen_capture. Cek: tempat benar, wajah yang bicara terlihat (bukan belakang
+    kepala), tangan benar-benar menyentuh, tidak ada aktor tembus dinding/benda/aktor lain, tidak ada yang
+    menghalangi kamera, kaki di lantai, subjek masuk bingkai 9:16 (strip tengah vertikal).
+    Pakai video_capture untuk 2-3 momen kunci (hook, klimaks, twist) untuk cek gerak.
+    Perbaiki dengan: menggeser titik panggung, mengubah story lalu --stills dan import ulang, atau
+    menggeser klon aktor lalu api:Invoke("ui_key", "<actorId>"). Ulangi sampai satu ronde bersih.
+
+12. Biarkan Studio siap: cutscene termuat di frame 0, mode Shot mati, model asli tidak diubah.
+    Simpan place hanya kalau saya minta.
+
+BAGIAN C — SERAH TERIMA (BERHENTI DI SINI)
+
+13. Buat folder out/<slug>_studio/ berisi:
+    - soundtrack.wav (salinan public/soundtrack.wav: VO + musik + SFX, frame 0 = detik 0),
+    - RECORD.md: durasi, daftar scene dengan waktu mulainya, nilai lighting, dan cara merekam:
+      buka Shorts Cutscene, set bingkai 9:16 ke "100% Solid Black OBS", tekan Ctrl+B (mode Shot, UI hilang),
+      mulai OBS, tekan Space di frame 0, hentikan di akhir; di editor (CapCut/Premiere) taruh soundtrack.wav
+      mulai di frame pertama rekaman.
+
+14. Laporkan: path story, durasi VO vs durasi timeline, shot mix, peta baris timeline -> beat,
+    visual yang digabung/dibuang, beat yang timing VO-nya meleset, titik panggung yang dibuat di Studio,
+    nilai lighting, dan hal yang tidak bisa ditampilkan plugin (prop tangan, overlay, VFX) beserta saranmu.
+
+ATURAN:
+- Jangan pernah menekan Play / Run; semuanya di Edit mode.
+- Jangan ubah model di Workspace.UntukUpload; plugin bekerja di klon workspace.ShortsCast.
+- Jangan publish apa pun dan jangan pasang plugin lain.
+
+
+=== TAMBAHAN KHUSUS ANIMASI DI ROBLOX STUDIO ===
+
+Tambahan ini untuk hasil animasi yang tampil di Roblox Studio melalui Shorts Cutscene. Saya akan merekam hasilnya sendiri secara manual, lalu mengedit video dan VO.
+
+Jangan membuat render MP4 Remotion. Jangan mengganti metode produksi atau plugin utama. Pipeline cerita di atas tetap digunakan untuk menyiapkan data cutscene, tetapi hasil yang harus diperbaiki dan diperiksa adalah animasi, kamera, properti, lighting, serta VFX yang benar-benar terlihat di Studio.
+
+Jika aturan tambahan di bawah bertentangan dengan target durasi atau batas panjang shot sebelumnya, utamakan tambahan ini pada momen yang memang memerlukan waktu gerak lebih panjang.
+
+A. TEMPO GERAKAN NORMAL
+
+- Jangan mempercepat jalan, lari, putaran badan, atau gerakan tangan hanya agar selesai mengikuti satu kalimat VO.
+- Gunakan tempo gerakan yang terlihat normal. Sesuaikan perpindahan badan dengan langkah kaki; jangan sampai karakter meluncur atau melesat.
+- Beri waktu untuk persiapan gerakan, berbalik, mulai berlari, mengerem, berhenti, dan bereaksi.
+- Jika jarak terlalu panjang, pendekkan jalur blocking atau bagi menjadi beberapa shot yang logis. Jangan menyelesaikannya dengan menaikkan kecepatan secara berlebihan.
+- Untuk momen penting yang membutuhkan ruang, boleh memperpanjang shot atau adegan. Jangan memaksa seluruh aksi masuk ke shot pendek sampai gerakannya tidak terbaca.
+- Jangan memperlambat seluruh video. Pilih hanya bagian yang memang terlalu cepat atau membutuhkan penekanan.
+- Gerak badan dan kamera menggunakan transisi yang sesuai, bukan perpindahan patah akibat graph Constant. Cut antarkamera tetap boleh tegas.
+- Periksa kecepatan melalui playback internal Shorts Cutscene dalam Edit mode, bukan hanya hasil seek atau screenshot.
+
+B. PENYESUAIAN VO AKAN SAYA KERJAKAN DI EDITOR
+
+- Jangan ubah satu kata pun dari naskah VO.
+- Pertahankan file VO asli.
+- Jika animasi penting membutuhkan waktu lebih panjang, buat gerakannya normal terlebih dahulu, lalu tandai bagian VO yang perlu saya split, geser, beri jeda, atau pangkas keheningannya.
+- Untuk bagian tersebut, durasi animasi boleh lebih panjang daripada durasi rekaman VO asli. Ini pengecualian terarah terhadap aturan durasi sebelumnya.
+- Jangan menambah waktu kosong tanpa fungsi. Tambahan waktu harus berisi aksi, reaksi, reveal, atau jeda yang membuat adegan lebih jelas.
+- Gunakan jeda alami dalam rekaman terlebih dahulu. Usulkan tambahan jeda hanya jika masih diperlukan.
+- Jangan menyarankan potongan di tengah kata atau frasa yang belum selesai.
+- Jangan mengubah tempo suara atau membuat audio edit baru secara otomatis. Saya yang akan mengeditnya.
+- Setelah memperpanjang adegan, sesuaikan posisi shot, animasi, dan kejadian berikutnya pada timeline Studio. Catat pergeserannya terhadap VO asli.
+- Jika soundtrack yang diserahkan masih mengikuti VO asli, tandai dengan jelas bahwa soundtrack tersebut belum mengikuti tambahan jeda dan perlu diedit sesuai peta. Jangan mengklaim cukup dipasang dari frame 0 lalu akan sinkron sampai akhir.
+- Tulis keterangan tersebut juga di RECORD.md agar cara merekam dan cara menyusun audio tidak menyesatkan.
+
+C. KAMERA VERTIKAL HARUS CUKUP DAN PAS
+
+- Periksa komposisi pada bingkai 9:16 yang benar-benar akan saya rekam.
+- Pastikan wajah, ekspresi, tangan yang sedang berinteraksi, dan properti penting terlihat saat dibutuhkan.
+- Jangan terlalu dekat sampai kepala, tanduk, tangan, atau benda kunci terpotong.
+- Hindari kamera tertutup rambut, daun, dinding, furnitur, atau aktor lain.
+- Jika ada beberapa zoom-in atau push-in berurutan, gunakan posisi, sudut, atau fokus yang berbeda. Jangan mengulang gerakan yang sama dari tempat yang sama.
+- Gerakan kamera jangan terlalu cepat. Penonton harus sempat memahami posisi karakter dan kejadian.
+- Gunakan shot lebar untuk menjelaskan tempat dan posisi sebelum aksi penting, lalu masuk ke shot lebih dekat untuk ekspresi.
+- Periksa sepanjang gerakan, bukan hanya ketika karakter sudah sampai di posisi akhirnya.
+- Pastikan crop vertikal tidak menghilangkan petunjuk cerita yang sebelumnya masih terlihat di tampilan landscape.
+
+D. VFX DI STUDIO
+
+- Periksa apakah EasyVFX dan VFX Studio sudah terpasang dan dapat digunakan. Jika tersedia, gunakan untuk membuat atau memperbaiki VFX yang sesuai adegan. Jangan memasang plugin lain.
+- Yang dibutuhkan adalah VFX yang benar-benar tampil pada playback Studio dan ikut terlihat ketika saya merekam manual.
+- Jangan hanya memperbaiki VFX di preview atau sheet pipeline cerita.
+- Perhatikan keterbatasan Shorts Cutscene. Gunakan mekanisme yang didukung atau terdokumentasi untuk menampilkan dan menyinkronkan efek dalam Edit mode.
+- Jangan mengarang API plugin. Jangan mengaku efek sudah bekerja hanya karena model atau emitternya berhasil dimasukkan.
+- Efek harus muncul tepat pada kejadian visual: debu saat kaki menapak atau mengerem, daun saat semak bergerak, serta efek reveal saat identitas benar-benar terlihat.
+- Perbaiki posisi, arah, ukuran, warna, intensitas, durasi, dan waktu hilangnya efek.
+- Jangan membuat efek terlalu besar, terlalu terang, menutupi wajah, atau tetap menyala setelah adegan selesai.
+- Kualitas efek harus mendukung suasana cerita. Tidak semua gerakan membutuhkan efek.
+- Uji efek melalui playback internal dalam Edit mode. Jika tidak bisa tampil dengan metode perekaman ini, laporkan keterbatasannya dan gunakan alternatif yang memang dapat terlihat.
+- Jangan menekan Play/Run Studio untuk menjalankan efek.
+
+E. LAPORAN TITIK POTONG VO — HANYA BAGIAN YANG PERLU
+
+Setelah animasi selesai diperiksa, buat file:
+
+out/<slug>_studio/VO_EDIT_MAP.md
+
+Gunakan tabel:
+
+| Waktu pada VO asli | Kalimat atau kata penanda | Tindakan di editor | Durasi jeda/potongan | Waktu pada animasi final | Alasan |
+|---|---|---|---|---|---|
+
+Ketentuannya:
+- Cantumkan hanya bagian yang benar-benar perlu disesuaikan. Jangan membuat daftar potongan untuk seluruh video.
+- Bedakan antara:
+  1. Split lalu menambahkan jeda.
+  2. Menggeser potongan audio ke posisi baru.
+  3. Memangkas keheningan yang terlalu panjang.
+- Timestamp VO asli harus diperiksa dari file audio.
+- Timestamp animasi final harus diperiksa dari cutscene final di Studio.
+- Jangan memakai perkiraan detik storyboard sebagai pengganti timestamp audio asli.
+- Untuk tambahan jeda, tulis setelah kata atau kalimat mana saya harus memotong, berapa lama ruang yang ditambahkan, dan kapan ucapan berikutnya mulai.
+- Jelaskan apakah waktu pada animasi final sudah memperhitungkan penyesuaian sebelumnya.
+- Jika bagian tersebut belum diperiksa, tandai belum diverifikasi. Jangan memberikan angka seolah sudah akurat.
+
+F. PEMERIKSAAN DAN SERAH TERIMA TAMBAHAN
+
+- Periksa gerakan yang sebelumnya terlalu cepat melalui playback internal Shorts Cutscene.
+- Periksa kamera dan VFX bersama karakter yang sedang bergerak.
+- Sertakan screenshot framing vertikal untuk hook, aksi penting, reveal, dan ending.
+- Laporkan durasi VO asli, durasi animasi final, serta selisih yang perlu saya sesuaikan saat editing.
+- Laporkan bagian yang dilambatkan atau diberi ruang tambahan beserta alasannya.
+- Sebutkan EasyVFX/VFX Studio hanya jika benar-benar digunakan.
+- Bedakan hasil yang sudah diperiksa melalui playback dengan yang baru diperiksa lewat screenshot.
+- Biarkan cutscene siap saya rekam manual sesuai prosedur pada prompt utama.
+- Jangan merekam video final untuk saya, jangan render MP4 Remotion, jangan publish, dan jangan mengubah akun.

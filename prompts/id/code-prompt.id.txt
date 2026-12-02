@@ -1,0 +1,103 @@
+PROMPT 3 — BUAT VIDEO ROMCOM (drag & drop vo.mp3. Sebelum mengirim, buka Blender dan klik Connect di tab MCP)
+
+Project: F:\.AI\ShortRoblox\roblox-remotion
+
+Ini tahap VIDEO untuk Short dari NASKAH JADI (mode "Ready script", SKILL.md 0d), gaya ROMCOM,
+VO Indo rekaman (tanpa subtitle). Jangan bikin ide baru dan JANGAN ubah satu kata pun dari naskah VO.
+
+=== TIMELINE ANIMASI (storyboard: urutan visual per baris, detiknya hanya perkiraan) ===
+<<<tempel tabel Waktu | Visual dan kamera | Narator>>>
+
+=== KEBUTUHAN PRODUKSI (wajib dipenuhi: karakter, lokasi, properti, acting, SFX) ===
+<<<tempel daftar kebutuhan produksi>>>
+
+=== NASKAH VO (persis yang dibacakan; satu narator) ===
+<<<tempel naskah VO>>>
+
+FILE VO: terlampir di pesan ini (mp3 yang saya drag & drop).
+Slug story: <slug>   (kalau kosong, buat slug pendek dari judul, huruf kecil + garis bawah)
+
+BACA DULU: AGENTS.md dan .agents/skills/roblox-shorts-director/SKILL.md, terutama
+0b (VO Indo), 0c (ROMCOM), 0d (Ready script), 1.1 (hook), 3 (pemeran), 4 (lokasi, "Prop style guide", Kenney,
+"Missing assets"), 5 (animasi, library rb_*, "Missing animations", wajah animasi cewek), 5a (arahan),
+5b (VFX, ink, film look), 5c (blocky kit), 6 (helper kamera: creep, glide, roll), 6b (Director pass).
+Contoh story: stories/kembar_rebutan_pacar.py (romcom VO Indo).
+
+LANGKAH:
+1. Salin file VO terlampir ke vo/<slug>/vo.mp3 (buat foldernya, timpa kalau sudah ada).
+   Kalau kamu tidak bisa membuka lampirannya, bilang ke saya dan BERHENTI.
+
+2. Story file stories/<slug>.py:
+   - Kalau SUDAH ada: pastikan teks setiap beat sama persis dengan NASKAH VO. Kalau beda, ikuti naskah.
+   - Kalau BELUM ada: satu kalimat/paragraf naskah = satu beat, teks persis, awal bagian "para": True,
+     teriakan "shout": True. Satu narator: SEMUA beat "speaker": "mc".
+     Isi TITLE, STYLE = "romcom", LANG = "id", VO = "recorded", CAPTIONS = False, ENV_VERSION = "senja",
+     SFX, CAST, MUSIC = {"file": "music/Numbers.mp4", ...}, LOOK = {"grade": "warm"}.
+   - Tulis di komentar: peta baris timeline -> beat (baris 1 = b1-b2, dst.) dan peta tempat -> location.
+
+3. Jalankan python scripts/make_short.py stories/<slug>.py --stills sekali dulu supaya VO dicocokkan per kata.
+   Laporkan beat yang tidak cocok dengan suara dan durasi VO asli.
+
+4. TIMING (SKILL.md 0d): VO adalah jam-nya, detik di timeline hanya perkiraan.
+   - Tiap baris timeline mulai di T.B beat pertamanya dan selesai di T.E beat terakhirnya.
+   - Setiap visual di baris itu ditaruh di kata yang cocok: T.word("b4", "kata"); reaksi 0-3 frame sebelum katanya.
+   - VO lebih pendek dari timeline: pertahankan visual kunci (reveal, reaksi, payoff), gabung/buang sisanya.
+     JANGAN tambah waktu kosong. Durasi video = durasi VO (+ tahan akhir); batas 45-55 detik romcom tidak berlaku.
+   - Jeda yang diminta catatan ("tahan reaksi", "jeda hening") = jeda yang ada di rekaman: tahan shot reaksi di situ.
+   - Waktu satuan 30 per detik (+30 = 1 detik), meski video dirender 60 fps.
+
+5. TEMPAT & PEMERAN:
+   - Satu scene per tempat; setiap pindah tempat buka dengan wide/establish. Peta tempat (SKILL.md 0d, section 4):
+     jalan/kota -> downtown; taman/bangku luar/kerumunan -> plaza atau playground; sekolah -> classroom / hallway /
+     school_exterior; rumah -> living_room / kitchen / bedroom / house. Tempat yang tidak ada: lokasi terdekat + prop.
+   - Bayangan/ingatan = insert close-up, bukan tempat baru. Kilas balik = scene sendiri dengan LOOK/mood berbeda.
+   - Pemeran Studio: mc, narator, ellen, alya, mia, anby, miyabi, murid_girl, murid_teman, rb_dad, rb_teacher, rb_mom.
+     Peran lain = NPC dari preset.
+   - Versi kecil: id aktor sendiri, {"extends": "<cast>", "scale": 0.7} (remaja 0.8).
+   - Ganti topi/rambut/baju: dua id aktor untuk satu orang (mis. sahabat + sahabat_rambut), ditukar di cut
+     yang menutupi (insert benda / reaksi), tidak di tengah shot.
+
+6. ARAHAN ROMCOM (SKILL.md 0c, 5a):
+   - HOOK: frame pertama langsung tokohnya dalam situasi, ada yang "pop" di 1,5 detik pertama, 2+ cut di 3 detik.
+   - Bergantian dua wajah (ots / close_up / ecu), cut di setiap ganti fokus; yang mendengar bereaksi.
+   - Ekspresi ganti tiap potongan: smile / laugh / shocked / panic / angry / cool / deadpan / sleeping
+     (malu = smile + VFX blush). Cewek pemeran (ellen, alya, mia, anby, miyabi): wajah animasi, ganti expression
+     tepat di kata saat perasaannya berubah, look="<aktor>" saat dia melirik/menatap.
+   - Setiap kontak (tepuk punggung, tarik lengan, gandeng, meraih topi) pakai reach= supaya tangan benar-benar
+     menyentuh, plus pose= per momen. Gerakan: rb_* dulu (rb_ngobrol, rb_ketawa, rb_kaget, rb_marah, rb_peluk,
+     rb_angguk, rb_geleng, rb_mikir, rb_tunjuk, rb_angkat_bahu, rb_takut...), lalu prosedural/blocky; kalau tidak
+     ada, buat ("Missing animations"). Jalan = walk/sprint yang benar-benar berpindah.
+   - Karakter berjarak minimal 4,5 stud (kecuali yang bersentuhan, 2,2+), saling berhadapan, selalu berakting.
+   - Shot 0,4-2,5 detik, rata-rata <= 1,4 detik. Close-up romcom boleh <= 65 %, minimal 8 % wide.
+     Shot diam otomatis creep; reframe di tempat yang sama pakai glide; cut keras untuk tempat baru.
+     Punchline: push_in pelan ke wajah, tanpa VFX ramai.
+   - VFX sesuai makna (hearts / blush / sweat / exclaim / question / impact), maksimal ±1 per beat.
+   - SFX dari catatan produksi, masing-masing tepat di katanya (preset lembut saja).
+
+7. PROP & SET (SKILL.md 4 "Prop style guide"):
+   - Urutan sumber: model Studio di public/models -> Kenney (StudioModel name="kenney/<nama>", scale ±2,5)
+     -> kit kode -> Blender.
+   - Benda sederhana: kit kode dengan tekstur HD (plankTex, pavingTex, tileTex, ...), 3 tingkat detail.
+   - Benda rumit / benda kunci cerita: Blender lewat MCP + blender-skills (blender-director -> prop-artist +
+     lowpoly-style, gaya Roblox, 1 unit = 1 stud, pivot tengah bawah, depan +Z), export ke public/models/<nama>.obj.
+     Kalau Blender MCP tidak tersambung, bilang ke saya dan buat versi kit kode dulu.
+   - SETIAP prop baru dicek PropCheck sebelum dipakai:
+     npx.cmd remotion still src/index.ts PropCheck out/preview/prop-<nama>.png --props=out/propcheck.json --gl=angle
+   - Jangan menumpuk bangunan di tempat yang sama; lapisan dekorasi minimal 0,05 di depan permukaan di belakangnya.
+
+8. Jalankan --stills lagi. Perbaiki SEMUA "RULE CHECKS FAILED" (SHOTS, SPACING, SCENES, FRAMING, HOOK).
+   Director pass (SKILL.md 6b) minimal 2 ronde: buka SEMUA out/preview/<slug>/sheet-*.png dan pastikan
+   gambar cocok dengan kalimat VO saat itu, wajah yang dimaksud terlihat, tangan benar-benar menyentuh,
+   tidak ada punggung kepala di shot wajah, rambut tidak memenuhi layar, tidak ada yang terpotong/tembus/berkedip.
+
+9. BERHENTI untuk cek editor: bilang story siap di 3D Editor (shortcut "Shorts 3D Editor" di Desktop,
+   pilih <slug>). Jangan render sebelum saya bilang "sudah". Setelah itu jalankan --stills lagi
+   (edits saya ikut digabung); kalau aturan gagal karena edit saya atau ada edit STALE, bilang ke saya, jangan diubah diam-diam.
+
+10. Render: python scripts/make_short.py stories/<slug>.py --skip-tts --render
+    (60 fps; QA per frame otomatis). Baca out/qa/<slug>/report.md, perbaiki frame hitam/putih/beku/meloncat
+    yang tidak disengaja, render ulang sekali kalau ada perbaikan.
+
+11. Laporkan: path out/<slug>.mp4, durasi VO vs durasi timeline, shot mix, hasil QA, peta baris timeline -> beat,
+    visual timeline yang digabung/dibuang karena VO lebih pendek, prop baru (dengan gambar PropCheck),
+    dan beat yang timing VO-nya meleset.
