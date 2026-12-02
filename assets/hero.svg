@@ -50,12 +50,12 @@
   <g class="fade d2"><text x="60" y="215" class="t" fill="#fff">Cutscene Kit</text></g>
   <g class="fade d3"><text x="62" y="260" class="s">Story JSON → Studio cast, cameras, faces &amp; props → 9:16 Shorts</text></g>
 
-  <g class="fade d4" transform="translate(62,295)">
+  <g transform="translate(62,295)"><g class="fade d4">
     <rect width="132" height="34" rx="17" fill="#ff6b9a"/><text x="66" y="22" text-anchor="middle" class="chip">Studio Plugin</text>
     <rect x="144" width="118" height="34" rx="17" fill="#7c5cff"/><text x="203" y="22" text-anchor="middle" class="chip">AI Skills</text>
     <rect x="274" width="136" height="34" rx="17" fill="#1fb6a6"/><text x="342" y="22" text-anchor="middle" class="chip">Edit-mode only</text>
     <rect x="422" width="96" height="34" rx="17" fill="#f4a52b"/><text x="470" y="22" text-anchor="middle" class="chip">60 fps</text>
-  </g>
+  </g></g>
 
   <!-- phone with cutting shots -->
   <g class="fade d5">
