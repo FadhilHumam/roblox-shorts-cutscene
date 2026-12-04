@@ -15,6 +15,7 @@ Remember: if an object is missing, search the Toolbox; if accessories are missin
 If a scene needs a photo or a photo frame, try to use a screenshot and put it into that photo.
 
 If one camera shot zooms in and another zoom-in follows, use at least a different position, and not too fast.
+(two push-ins in a row on the same subject must come from different angles, at least about 30 degrees apart, or turn one into a pull-out / OTS)
 
 Also use the Face folder: pick faces as needed (you can see them), use Mouth for the girl, and the Additions too (e.g. blushing).
 
@@ -71,7 +72,7 @@ PART A — STORY (Remotion pipeline, no render)
    - One scene per place; every change of place opens with a wide/establishing shot. Use engine location names
      (street, house, school_exterior, classroom, hallway, living_room, kitchen, bedroom, shop, playground,
      downtown, plaza, ...) as stage names that will be marked on the Studio map (Part B).
-     Only choose places that exist in the Short2 map.
+     Only choose places that exist in the map that is open (see STUDIO above).
    - Imagination/memory = close-up insert, not a new place. Flashback = its own scene with a different mood.
    - Studio cast: mc, narator, ellen, alya, mia, anby, miyabi, fufu, mia_rezero, murid_girl, murid_teman,
      siswa_nerd, preman, rb_dad, rb_mom, rb_teacher, principal_rb, grandpa_rb, grandma_rb, polisi, penjual_kantin.
@@ -100,13 +101,17 @@ PART A — STORY (Remotion pipeline, no render)
      are placed as real models on the Studio map in Part B.
    - SFX from the production notes, each exactly on its word (soft presets only).
 
-7. Run --stills again. Fix ALL "RULE CHECKS FAILED" (SHOTS, SPACING, SCENES, FRAMING, HOOK).
+7. Run --stills again. Fix ALL "RULE CHECKS FAILED" (SHOTS, SPACING, SCENES, FRAMING, HOOK,
+   POLISH, CAMERA). DO NOT import into Studio and do not say it is ready while RULE CHECKS FAILED remain.
+   If a flagged thing is deliberate, mark it ("blockOk": True on the shot, "midShotPop": True on the
+   keyframe) and tell me which and why. Machine-checkable bugs are your job; I only review taste
+   (composition, acting, timing).
    Check the sheets for blocking only (who, where, touch, faces); the background will differ in Studio.
    This also writes out/editor/<slug>.json (cutscene) and public/soundtrack.wav (VO + music + SFX).
 
 PART B — STUDIO (plugin, through MCP)
 
-8. Stage marks: for every location in the story, find a fitting spot on the Short2 map.
+8. Stage marks: for every location in the story, find a fitting spot on the map that is open.
    Create workspace.ShortsSets.<location> as a Part named after the location (Anchored, CanCollide false,
    Transparency 1, size 1x1x1) on the floor where the actors stand, rotated so -Z (LookVector) faces
    the way the default camera looks (camera on the +Z side). The area x ±6, z -3..+5 studs around it must be clear,
@@ -121,7 +126,10 @@ PART B — STUDIO (plugin, through MCP)
 10. Look: set Lighting per mood (day / sunset / night) with ColorCorrection, Bloom, DepthOfField, Atmosphere.
     Warm for romcom, bright, soft shadows; night must stay readable and skin must not turn grey. Record the values.
 
-11. Director pass in Studio, at least 2 rounds: for every camera shot, api:Invoke("seek", frame) at its start,
+11. Director pass in Studio, at least 2 rounds. Before screenshots, run an automatic check on every shot (start,
+    middle, end): raycast from the camera to the head of every actor inside the 9:16 frame (exclude ShortsSets
+    and that actor), and check that no part is within 1 stud of the camera. Every flagged shot must be
+    captured and fixed. Then for every camera shot, api:Invoke("seek", frame) at its start,
     middle and end, then screen_capture. Check: right place, the speaking face is visible (not the back of the
     head), hands really touch, no actor clips through walls/objects/other actors, nothing blocks the camera,
     feet on the floor, subject fits the 9:16 frame (vertical centre strip).
@@ -169,6 +177,8 @@ A. NORMAL MOVEMENT TEMPO
 - Don't slow the whole video down. Pick only the parts that are really too fast or need emphasis.
 - Body and camera moves use fitting transitions, not snapping caused by a Constant graph. Cuts between cameras may stay hard.
 - Check speed with Shorts Cutscene's internal playback in Edit mode, not only with seek or screenshots.
+- An idle/seated actor must not shift more than 2 studs/s: the plugin turns it into a walk (it can walk backwards).
+  For longer moves use walk + face(), or a 1-frame teleport right on a cut.
 
 B. I WILL ADJUST THE VO IN THE EDITOR
 

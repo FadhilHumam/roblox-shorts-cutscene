@@ -6,6 +6,7 @@ ingat, kalau object gaada, cari di toolbox,jika aksesoris kurang, cari di market
 jika scne membutuhkan foto, atau tempat foto, usahakan memakai screenshot lalu dimasukkan ke fotonya itu
 
 lalu misal ada shot kamera yang zoom in, dan ada lagi tuh zoom in, minimal dari posisi yang berbeda dan ngga kecepetan
+(dua push-in berturut-turut ke subjek yang sama wajib dari sudut berbeda, minimal sekitar 30 derajat, atau salah satunya diganti pull-out / OTS)
 
 lalu pakai juga di folder face, pakai face itu sesuai kebutuhan, lihat kan bisa kamu, juga pakai mouth buat cweknya, dan additions nya sekalian, misal blushing kan ada tuh
 
@@ -62,7 +63,7 @@ BAGIAN A — CERITA (pipeline Remotion, tanpa render)
    - Satu scene per tempat; setiap pindah tempat buka dengan wide/establish. Pakai nama lokasi engine
      (street, house, school_exterior, classroom, hallway, living_room, kitchen, bedroom, shop, playground,
      downtown, plaza, ...) sebagai nama panggung yang nanti ditandai di map Studio (Bagian B).
-     Pilih hanya tempat yang ada di map Short2.
+     Pilih hanya tempat yang ada di map yang sedang terbuka (lihat STUDIO di atas).
    - Bayangan/ingatan = insert close-up, bukan tempat baru. Kilas balik = scene sendiri dengan mood berbeda.
    - Pemeran Studio: mc, narator, ellen, alya, mia, anby, miyabi, fufu, mia_rezero, murid_girl, murid_teman,
      siswa_nerd, preman, rb_dad, rb_mom, rb_teacher, principal_rb, grandpa_rb, grandma_rb, polisi, penjual_kantin.
@@ -91,13 +92,17 @@ BAGIAN A — CERITA (pipeline Remotion, tanpa render)
      ditaruh sebagai model nyata di map Studio di Bagian B.
    - SFX dari catatan produksi, masing-masing tepat di katanya (preset lembut saja).
 
-7. Jalankan --stills lagi. Perbaiki SEMUA "RULE CHECKS FAILED" (SHOTS, SPACING, SCENES, FRAMING, HOOK).
+7. Jalankan --stills lagi. Perbaiki SEMUA "RULE CHECKS FAILED" (SHOTS, SPACING, SCENES, FRAMING, HOOK,
+   POLISH, CAMERA). JANGAN import ke Studio dan jangan bilang siap selama masih ada RULE CHECKS FAILED.
+   Kalau yang ditandai memang disengaja, beri tanda ("blockOk": True di shot, "midShotPop": True di
+   keyframe) dan sebutkan ke saya shot mana dan kenapa. Bug yang bisa dicek mesin adalah tugasmu;
+   saya hanya menilai rasa (komposisi, akting, timing).
    Cek sheet untuk blocking saja (siapa, di mana, sentuhan, wajah); latar akan berbeda di Studio.
    Ini juga menulis out/editor/<slug>.json (cutscene) dan public/soundtrack.wav (VO + musik + SFX).
 
 BAGIAN B — STUDIO (plugin, lewat MCP)
 
-8. Set panggung: untuk setiap location di cerita, cari tempat yang cocok di map Short2.
+8. Set panggung: untuk setiap location di cerita, cari tempat yang cocok di map yang sedang terbuka.
    Buat workspace.ShortsSets.<location> berupa Part bernama sesuai lokasi (Anchored, CanCollide false,
    Transparency 1, ukuran 1x1x1) di lantai tempat aktor berdiri, diputar sehingga -Z (LookVector) menghadap
    ke arah kamera default melihat (kamera ada di sisi +Z). Area x ±6, z -3..+5 stud di sekitarnya harus kosong,
@@ -112,7 +117,10 @@ BAGIAN B — STUDIO (plugin, lewat MCP)
 10. Look: atur Lighting per mood (siang / senja / malam) dengan ColorCorrection, Bloom, DepthOfField, Atmosphere.
     Hangat untuk romcom, cerah, bayangan lembut; malam tetap terbaca dan kulit tidak abu-abu. Catat nilainya.
 
-11. Director pass di Studio, minimal 2 ronde: untuk setiap shot kamera, api:Invoke("seek", frame) di awal,
+11. Director pass di Studio, minimal 2 ronde. Sebelum screenshot, cek otomatis setiap shot (awal, tengah,
+    akhir): raycast dari kamera ke kepala setiap aktor yang masuk bingkai 9:16 (kecualikan ShortsSets dan
+    aktor itu sendiri), dan cek tidak ada benda dalam 1 stud dari kamera. Shot yang tertandai wajib
+    di-screenshot dan diperbaiki. Lalu untuk setiap shot kamera, api:Invoke("seek", frame) di awal,
     tengah, dan akhirnya, lalu screen_capture. Cek: tempat benar, wajah yang bicara terlihat (bukan belakang
     kepala), tangan benar-benar menyentuh, tidak ada aktor tembus dinding/benda/aktor lain, tidak ada yang
     menghalangi kamera, kaki di lantai, subjek masuk bingkai 9:16 (strip tengah vertikal).
@@ -160,6 +168,8 @@ A. TEMPO GERAKAN NORMAL
 - Jangan memperlambat seluruh video. Pilih hanya bagian yang memang terlalu cepat atau membutuhkan penekanan.
 - Gerak badan dan kamera menggunakan transisi yang sesuai, bukan perpindahan patah akibat graph Constant. Cut antarkamera tetap boleh tegas.
 - Periksa kecepatan melalui playback internal Shorts Cutscene dalam Edit mode, bukan hanya hasil seek atau screenshot.
+- Aktor idle/duduk jangan bergeser lebih dari 2 stud/detik: plugin mengubahnya jadi jalan (bisa mundur/moonwalk).
+  Perpindahan jauh pakai walk + face(), atau teleport 1 frame tepat di cut.
 
 B. PENYESUAIAN VO AKAN SAYA KERJAKAN DI EDITOR
 
