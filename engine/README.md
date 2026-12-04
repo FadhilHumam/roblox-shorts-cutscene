@@ -1,6 +1,6 @@
 # Story engine (`engine/`)
 
-The pipeline both prompts run: it turns a story file (`stories/<slug>.py`) and your recorded VO into
+The pipeline the Studio prompt runs: it turns a story file (`stories/<slug>.py`) and your recorded VO into
 timed story data, rule checks, preview stills and a soundtrack.
 
 - `out/editor/<slug>.json` — the cutscene you import into Roblox Studio (Shorts Cutscene plugin).
@@ -30,7 +30,7 @@ Point the `PROJECT:` line of the prompt at this folder.
 python scripts/make_short.py stories/<slug>.py --stills
 ```
 
-Fix every `RULE CHECKS FAILED` line before you import into Studio (`--render` refuses while any remain).
+Fix every `RULE CHECKS FAILED` line before you import into Studio.
 Examples: `stories/hantu_lonceng.py` (romcom, recorded Indonesian VO, Studio), `stories/kembar_rebutan_pacar.py`,
 `stories/hair_color.py`.
 

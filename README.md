@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Roblox Shorts Cutscene Kit" width="100%"/>
+<img src="assets/hero.svg" alt="Roblox Shorts Story Kit: AI directs the cutscene in Roblox Studio, you record a 9:16 Short" width="100%"/>
 
 <p>
   <img src="https://img.shields.io/badge/Roblox%20Studio-Edit%20mode-ff6b9a?style=for-the-badge&logo=roblox&logoColor=white" alt="Roblox Studio"/>
@@ -9,70 +9,66 @@
   <img src="https://img.shields.io/badge/AI-Claude%20Skills-f4a52b?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude skills"/>
 </p>
 
-**Write a story once → watch it play in Roblox Studio → record a vertical Short.**
-<br/>A Studio plugin that turns a story JSON into a live cutscene (cast, cameras, faces, props, VFX),
-<br/>plus the AI skills that direct, stage and animate it.
+**Your VO script → an AI agent stages it in Roblox Studio → you press record.**
+<br/>A Studio plugin that plays a story as a live cutscene (cast, cameras, faces, props, VFX) in Edit mode,
+<br/>the story engine that times it to your voice, and the AI skills that direct it.
 
 </div>
 
 ---
 
+## 🎬 Made with it
+
+<div align="center">
+<img src="assets/samples.webp" alt="Four cutscene clips recorded in Roblox Studio with the Shorts Cutscene plugin" width="100%"/>
+<br/><sub>Real cutscenes, recorded straight from the Studio viewport with OBS (9:16 crop). No Play/Run, no video editing on the picture.</sub>
+</div>
+
 ## ✨ What's inside
 
 | | Folder | What it does |
 |---|---|---|
-| ⚙️ | [`engine/`](engine) | **Story engine** — turns a story file + your VO into the timed cutscene JSON, rule checks, stills and soundtrack. Setup: [`engine/README.md`](engine/README.md). |
-| 🎬 | [`plugin/`](plugin) | **Shorts Cutscene** — Roblox Studio plugin. Plays a story in **Edit mode** (no Play/Run), scrubs frame by frame, sets keys, records clean 9:16 with OBS. |
-| 📋 | [`prompts/`](prompts) | Copy-paste prompts: [Roblox Studio path](prompts/studio-prompt.md) and [code / MP4 path](prompts/code-prompt.md) (English + Indonesian originals). |
-| 📖 | [`docs/TUTORIAL.md`](docs/TUTORIAL.md) | Step-by-step tutorial for both paths. |
-| 🧠 | [`skills/`](skills) | 25 agent skills (below). |
+| 🎬 | [`plugin/`](plugin) | **Shorts Cutscene**: Roblox Studio plugin. Plays a story in **Edit mode** (no Play/Run), scrubs frame by frame, sets keys, locks to the shot camera for a clean 9:16 recording. |
+| ⚙️ | [`engine/`](engine) | **Story engine**: turns a story file + your VO into the timed cutscene JSON, rule checks, blocking stills and the soundtrack. Setup: [`engine/README.md`](engine/README.md). |
+| 📋 | [`prompts/`](prompts) | The copy-paste prompt for the agent: [`studio-prompt.md`](prompts/studio-prompt.md) (English) + [Indonesian original](prompts/id/studio-prompt.id.txt). |
+| 📖 | [`docs/TUTORIAL.md`](docs/TUTORIAL.md) | Step-by-step, from VO script to recorded Short. |
+| 🧠 | [`skills/`](skills) | 22 agent skills (below). |
 
 <details open>
 <summary><strong>🧩 Skills</strong></summary>
 
 | Group | Skills |
 |---|---|
-| 🎬 Direction | [`roblox-shorts-director`](skills/roblox-shorts-director) — hook, beats, shot mix, acting, camera grammar, the "6b" director pass |
-| 🦴 Animation | [`roblox-animation`](skills/roblox-animation) · [`roblox-cinematic-animation`](skills/roblox-cinematic-animation) · [`roblox-animation-direction`](skills/roblox-animation-direction) · [`animate`](skills/animate) · [`motion-designer`](skills/motion-designer) |
+| 🎬 Direction | [`roblox-shorts-director`](skills/roblox-shorts-director): hook, beats, shot mix, acting, camera grammar, the "6b" director pass |
+| 🦴 Animation | [`roblox-animation`](skills/roblox-animation) · [`roblox-cinematic-animation`](skills/roblox-cinematic-animation) · [`roblox-animation-direction`](skills/roblox-animation-direction) |
 | ✨ Studio FX & assets | [`roblox-vfx`](skills/roblox-vfx) · [`roblox-sfx`](skills/roblox-sfx) · [`roblox-asset-import`](skills/roblox-asset-import) · [`roblox-3d-model`](skills/roblox-3d-model) · [`roblox-skills-setup`](skills/roblox-skills-setup) |
-| 🧱 Blender props | [`blender-director`](skills/blender-director) · [`blender-modeler`](skills/blender-modeler) · [`prop-artist`](skills/prop-artist) · [`creature-artist`](skills/creature-artist) · [`environment-artist`](skills/environment-artist) · [`hard-surface`](skills/hard-surface) · [`cartoon-style`](skills/cartoon-style) · [`lowpoly-style`](skills/lowpoly-style) · [`materials`](skills/materials) · [`uv-workflow`](skills/uv-workflow) · [`export-pipeline`](skills/export-pipeline) · [`asset-optimization`](skills/asset-optimization) · [`qa-review`](skills/qa-review) · shared [`references/`](skills/references) |
-| 🎨 Code-rendered shorts | [`cartoon-3d-short`](skills/cartoon-3d-short) |
+| 🧱 Blender props for Studio | [`blender-director`](skills/blender-director) · [`blender-modeler`](skills/blender-modeler) · [`prop-artist`](skills/prop-artist) · [`creature-artist`](skills/creature-artist) · [`environment-artist`](skills/environment-artist) · [`hard-surface`](skills/hard-surface) · [`cartoon-style`](skills/cartoon-style) · [`lowpoly-style`](skills/lowpoly-style) · [`materials`](skills/materials) · [`uv-workflow`](skills/uv-workflow) · [`export-pipeline`](skills/export-pipeline) · [`asset-optimization`](skills/asset-optimization) · [`qa-review`](skills/qa-review) · shared [`references/`](skills/references) |
 
 </details>
 
-## 🛣️ Pick your path
-
-<img src="assets/paths.svg" alt="Path A: Roblox Studio · Path B: from code" width="100%"/>
-
-| | Path A · Roblox Studio | Path B · From code |
-|---|---|---|
-| Picture | Real Studio map, lighting, avatars | Remotion + three.js render |
-| You get | A cutscene you record with OBS | `out/<slug>.mp4` at 60 fps |
-| Prompt | [`studio-prompt.md`](prompts/studio-prompt.md) | [`code-prompt.md`](prompts/code-prompt.md) |
-
-👉 Full walkthrough: **[docs/TUTORIAL.md](docs/TUTORIAL.md)**. Write the script first with **[Storyblox](https://github.com/FadhilHumam/storyblox)**.
-
-## 🛠️ The pipeline
+## 🛠️ How a Short gets made
 
 <img src="assets/pipeline.svg" alt="Story → Build → Studio → Director pass → Record" width="100%"/>
 
-1. **Story** — a Python story file (beats, cast, scenes, cameras). With recorded VO, the voice is the clock: every shot is timed to the words.
-2. **Build** — the engine validates it (shot length 0.4–2.5 s, shot mix, spacing, 3‑second hook) and writes a story JSON.
-3. **Studio** — the plugin imports the JSON, clones the cast into `workspace.ShortsCast`, puts each scene on its set in `workspace.ShortsSets`, and drives props through `propTracks`.
-4. **Director pass** — look at every shot (`screen_capture`), fix what reads wrong, re-import. Two rounds minimum.
-5. **Record** — `Ctrl + B` hides the UI and locks to the shot camera; record the viewport with OBS and lay the VO under it.
+1. **Story**: you bring a VO script, a timeline and your recorded `vo.mp3`. The agent writes a story file (beats, cast, scenes, cameras). The voice is the clock: every shot is timed to the words.
+2. **Build**: the engine checks it (shot length 0.4–2.5 s, shot mix, spacing, 3-second hook, camera not blocked by a head) and writes the cutscene JSON. A failed check is the agent's job to fix, never yours.
+3. **Studio**: the agent marks a stage per scene in `workspace.ShortsSets`, imports the JSON, and the plugin clones your cast into `workspace.ShortsCast` and drives props through `propTracks`.
+4. **Director pass**: the agent looks at every shot (`screen_capture`), fixes what reads wrong (blocked faces, back of head, props facing away), re-imports. Two rounds minimum.
+5. **Record**: `Ctrl + B` hides the UI and locks to the shot camera; press `Space` and record the viewport with OBS. Put `soundtrack.wav` under it in your editor.
+
+👉 Full walkthrough: **[docs/TUTORIAL.md](docs/TUTORIAL.md)**. Write the script first with **[Storyblox](https://github.com/FadhilHumam/storyblox)**.
 
 ## 🎞️ The plugin at a glance
 
 <img src="assets/timeline.svg" alt="Timeline: camera shots, actor keys, prop keys, VO" width="100%"/>
 
-- **Pure function of the frame** — no physics, no `Play`. Every limb and welded accessory is placed with `workspace:BulkMoveTo`, so scrubbing is exact and repeatable.
-- **Cameras** — eases, orbit, roll, glide, creep, handheld drift, shake; Free / Freecam / Follow / Shot modes.
-- **Acting** — procedural poses + Studio `rb_*` clips, walk/sprint locked to distance walked, 6‑frame anim cross-fade, pose snap with overshoot, `reach` so hands really touch, `look` gaze.
-- **Faces** — face / mouth / addition decals per keyframe (`Face_*`, `Mouth_*`, `Add_*`), animated eyes for the girl rigs (blink, lids, brows, pupils).
-- **Props** — `propTracks` attach any model in `workspace.ShortsProps` to the world or to a limb (`"mc:Right Arm"`) with hold / smooth / linear easing.
-- **9:16 tools** — letterbox matte, rule of thirds, Shorts/TikTok safe zone, 3D shot gizmo.
-- **Undo-friendly editing** — set actor keys and camera start/end from the Studio viewport, `Ctrl+Z` works.
+- **Pure function of the frame**: no physics, no `Play`. Every limb and welded accessory is placed with `workspace:BulkMoveTo`, so scrubbing is exact and repeatable.
+- **Cameras**: eases, orbit, roll, glide, creep, handheld drift, shake; Free / Freecam / Follow / Shot modes.
+- **Acting**: procedural poses + Studio `rb_*` clips, walk/sprint locked to distance walked, 6-frame anim cross-fade, pose snap with overshoot, `reach` so hands really touch, `look` gaze.
+- **Faces**: face / mouth / addition decals per keyframe (`Face_*`, `Mouth_*`, `Add_*`), animated eyes for the girl rigs (blink, lids, brows, pupils).
+- **Props**: `propTracks` attach any model in `workspace.ShortsProps` to the world or to a limb (`"mc:Right Arm"`) with hold / smooth / linear easing.
+- **9:16 tools**: letterbox matte, rule of thirds, Shorts/TikTok safe zone, 3D shot gizmo.
+- **Undo-friendly editing**: set actor keys and camera start/end from the Studio viewport, `Ctrl+Z` works.
 
 ## 🚀 Quick start
 
@@ -91,13 +87,13 @@ Then in the panel: **Import story JSON** → pick `<slug>.json` → press `Space
 local api = game.ServerStorage._ShortsCutsceneAPI
 api:Invoke("import", "my_story", jsonText)  -- create or replace a cutscene
 api:Invoke("ui_load", "my_story")           -- load it in the panel
-api:Invoke("seek", 120)                      -- render story frame 120
+api:Invoke("seek", 120)                      -- show story frame 120
 api:Invoke("play") ; api:Invoke("pause") ; api:Invoke("stop")
 ```
 
 ### Use the skills
 
-Copy any folder from [`skills/`](skills) into your agent's skills directory (for Claude Code: `~/.claude/skills/` or `<project>/.claude/skills/`). The agent loads a skill when the task matches its description. Blender skills read the shared `skills/references/` folder — copy it next to them. Run `roblox-skills-setup` once before `roblox-animation`.
+Copy any folder from [`skills/`](skills) into your agent's skills directory (for Claude Code: `~/.claude/skills/` or `<project>/.claude/skills/`). The agent loads a skill when the task matches its description. Blender skills read the shared `skills/references/` folder: copy it next to them. Run `roblox-skills-setup` once before `roblox-animation`.
 
 ## 📐 Story JSON in one breath
 
@@ -116,18 +112,18 @@ Copy any folder from [`skills/`](skills) into your agent's skills directory (for
 }
 ```
 
-Story frames are 30 per second; the video renders at 60 fps.
+Story frames are 30 per second.
 
 ## 🧭 Director's rules of thumb
 
 > The build checks don't see the picture. You do.
 
 - 🪝 **First 3 seconds**: open on someone living the premise, 2+ cuts, something pops by 1.5 s.
-- 📷 **Camera ≥ 7 studs from a face** (`fov 46–52`) — never too close, never back-of-head on a reaction.
+- 📷 **Camera ≥ 7 studs from a face** (`fov 46–52`), never too close, never back-of-head on a reaction.
 - 🔁 **Two zoom-ins in a row** must come from different positions, not the same axis.
 - 🗡️ **Props read**: letters and photos face the actor and are shot over their shoulder; held items get their own insert shot.
 - 🏃 **No moonwalking**: face the direction of travel; short steps use `walk`, never a stationary walk.
-- 🧱 **Edit mode only**: never press Play/Run; never touch the original models — the plugin drives clones.
+- 🧱 **Edit mode only**: never press Play/Run; never touch the original models, the plugin drives clones.
 
 More in [`skills/roblox-shorts-director/SKILL.md`](skills/roblox-shorts-director/SKILL.md) and [`plugin/README.md`](plugin/README.md) ("Studio cast & camera gotchas").
 
@@ -135,23 +131,23 @@ More in [`skills/roblox-shorts-director/SKILL.md`](skills/roblox-shorts-director
 
 ```
 .
-├── assets/                      animated SVGs for this README
-├── docs/TUTORIAL.md             both paths, step by step
-├── engine/                      story engine (make_short.py, rule checks, Remotion preview)
-├── prompts/                     copy-paste prompts (EN) + id/ originals
+├── assets/                      banner, sample clips, SVG diagrams
+├── docs/TUTORIAL.md             VO script to recorded Short, step by step
+├── engine/                      story engine (make_short.py, rule checks, stills, soundtrack)
+├── prompts/                     the Studio prompt (EN) + id/ original
 ├── plugin/
 │   ├── src/                     Luau source (Player, Actors, Pose, Camera, Faces, Props, UI…)
 │   │   └── Clips/               Roblox animation clips ported to keyframe tables
 │   ├── tools/                   build.py, clip + pose generators
 │   ├── ShortsCutscene.rbxmx     prebuilt plugin
 │   └── README.md                full plugin manual
-└── skills/                      25 agent skills (direction, animation, VFX/SFX, Blender props…)
+└── skills/                      22 agent skills (direction, animation, VFX/SFX, Blender props…)
 ```
 
 ## 🙏 Credits
 
 - Plugin & `roblox-shorts-director` by **[Fadhil Humam](https://github.com/Fadhilhumam)**.
-- `animate` builds on Emil Kowalski's animation philosophy; other skills keep their original authors' notes inside each folder.
+- Other skills keep their original authors' notes inside each folder.
 - Roblox is a trademark of Roblox Corporation. This project is not affiliated with or endorsed by Roblox.
 
 <div align="center">

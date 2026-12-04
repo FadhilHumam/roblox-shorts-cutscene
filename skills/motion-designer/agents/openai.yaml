@@ -1,4 +1,0 @@
-interface:
-  display_name: "Motion Designer"
-  short_description: "Animasi kartun, explainer, dan video sosial presisi"
-  default_prompt: "Gunakan $motion-designer untuk membuat video explainer dari brief atau referensi saya, pilih alat yang sesuai, lalu hasilkan sumber editable dan hasil akhir yang terverifikasi."
