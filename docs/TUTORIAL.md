@@ -22,7 +22,7 @@ They differ in where the picture comes from.
    - Animation: `roblox-animation`, `roblox-cinematic-animation`, `roblox-animation-direction`, `animate`.
    - Props in Blender: `blender-director`, `blender-modeler`, `prop-artist`, `creature-artist`, `environment-artist`, `hard-surface`, `cartoon-style`, `lowpoly-style`, `materials`, `uv-workflow`, `export-pipeline`, `asset-optimization`, `qa-review` (+ the shared `references/` folder next to them).
    - Studio extras: `roblox-vfx`, `roblox-sfx`, `roblox-asset-import`, `roblox-3d-model`, `roblox-skills-setup` (run this once: it writes the `LOCAL.md` paths the animation skill needs).
-2. **The story engine project** (`roblox-remotion`, with `scripts/make_short.py`). Both prompts use it to turn the script into timed story data. It is **not part of this repo**; point the `PROJECT:` line of the prompt at your copy.
+2. **The story engine** — [`engine/`](../engine) in this repo (`scripts/make_short.py`). Both prompts use it to turn the script into timed story data. Set it up once ([`engine/README.md`](../engine/README.md)) and point the `PROJECT:` line of the prompt at that folder. No music and no avatar/building models ship with it (see its README).
 3. **Write the script.** The companion skill [Storyblox](https://github.com/FadhilHumam/storyblox) gives you ideas → VO → timeline → production needs → titles.
 4. **Record the VO** as one mp3.
 
@@ -62,7 +62,7 @@ They differ in where the picture comes from.
 
 **Extra setup**
 
-1. The `roblox-remotion` engine installed (`npm install`, Python 3).
+1. The story engine set up ([`engine/README.md`](../engine/README.md): `npm install`, Python, ffmpeg, whisper.cpp).
 2. **Blender** with the MCP add-on: open Blender and click **Connect** in the MCP tab before you send the prompt (needed for new complex props).
 
 **Run it**

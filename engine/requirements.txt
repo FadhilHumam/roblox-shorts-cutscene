@@ -1,0 +1,5 @@
+numpy
+scipy
+Pillow
+# only for the English Kokoro TTS voice (not needed with a recorded VO):
+kokoro-onnx

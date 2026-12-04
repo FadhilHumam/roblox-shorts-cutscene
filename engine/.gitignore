@@ -1,0 +1,11 @@
+node_modules/
+out/
+__pycache__/
+vo/*
+!vo/.gitkeep
+models/*
+!models/.gitkeep
+public/music/*
+!public/music/.gitkeep
+public/soundtrack.wav
+public/kokoro-cues.json

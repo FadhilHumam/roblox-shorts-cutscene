@@ -21,6 +21,7 @@
 
 | | Folder | What it does |
 |---|---|---|
+| ⚙️ | [`engine/`](engine) | **Story engine** — turns a story file + your VO into the timed cutscene JSON, rule checks, stills and soundtrack. Setup: [`engine/README.md`](engine/README.md). |
 | 🎬 | [`plugin/`](plugin) | **Shorts Cutscene** — Roblox Studio plugin. Plays a story in **Edit mode** (no Play/Run), scrubs frame by frame, sets keys, records clean 9:16 with OBS. |
 | 📋 | [`prompts/`](prompts) | Copy-paste prompts: [Roblox Studio path](prompts/studio-prompt.md) and [code / MP4 path](prompts/code-prompt.md) (English + Indonesian originals). |
 | 📖 | [`docs/TUTORIAL.md`](docs/TUTORIAL.md) | Step-by-step tutorial for both paths. |
@@ -136,6 +137,7 @@ More in [`skills/roblox-shorts-director/SKILL.md`](skills/roblox-shorts-director
 .
 ├── assets/                      animated SVGs for this README
 ├── docs/TUTORIAL.md             both paths, step by step
+├── engine/                      story engine (make_short.py, rule checks, Remotion preview)
 ├── prompts/                     copy-paste prompts (EN) + id/ originals
 ├── plugin/
 │   ├── src/                     Luau source (Player, Actors, Pose, Camera, Faces, Props, UI…)
